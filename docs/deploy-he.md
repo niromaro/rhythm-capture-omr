@@ -59,6 +59,15 @@
 
 כל שינוי שנכנס לענף `main` בריפו נבנה ועולה לשירות לבד.
 
+## איך זה הועלה בפועל, 4 בדצמבר 2026
+
+השירות הועלה מ־Cloud Shell בפרויקט My First Project, אותו פרויקט של pdf2xml, בלי חיבור GitHub.
+לכן שינוי בקוד לא עולה לבד. כדי לעדכן, פותחים Cloud Shell ומריצים:
+
+```
+cd rhythm-capture-omr && git pull && gcloud run deploy rhythm-capture-omr --source . --region europe-west1 --allow-unauthenticated --memory 2Gi --cpu 2 --timeout 180 --concurrency 1 --min-instances 0 --max-instances 1 --quiet
+```
+
 ## עלות
 
 משלמים רק בזמן שמישהו קורא צילום. המכסה החינמית של Cloud Run מספיקה לבערך 3,000 שניות עיבוד ביום
