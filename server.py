@@ -55,7 +55,8 @@ def _today():
 
 def _visitor(request):
     forwarded = request.headers.get("x-forwarded-for", "")
-    return forwarded.split(",")[0].strip() or (request.client.host if request.client else "")
+    # Cloud Run appends the real client address as the last entry; earlier ones are sent by the caller.
+    return forwarded.split(",")[-1].strip() or (request.client.host if request.client else "")
 
 
 def _admit(visitor):
