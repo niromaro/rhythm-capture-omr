@@ -21,6 +21,8 @@
 
 ## שלב 3: יצירת השירות
 
+השירות כבר קיים. לעדכון שלו ראו "עדכונים בהמשך". השלבים כאן הם להקמה מאפס, עם חיבור GitHub.
+
 1. בחיפוש למעלה כתוב
    `Cloud Run`
    ופתח אותו.
@@ -57,16 +59,26 @@
 
 ## עדכונים בהמשך
 
-כל שינוי שנכנס לענף `main` בריפו נבנה ועולה לשירות לבד.
+שינוי שנכנס לענף `main` לא עולה לשירות לבד. כדי לעדכן:
+
+1. כנס ל־
+   `https://console.cloud.google.com`
+2. בחר את הפרויקט של
+   `pdf2xml`
+3. למעלה מימין לחץ על הסמל
+   `>_`
+   של Cloud Shell.
+4. הדבק את הפקודה ולחץ Enter. אם התיקייה לא קיימת, הרץ קודם:
+   `git clone https://github.com/niromaro/rhythm-capture-omr`
+
+```
+cd ~/rhythm-capture-omr && git pull && gcloud run deploy rhythm-capture-omr --source . --region europe-west1 --allow-unauthenticated --memory 2Gi --cpu 2 --timeout 180 --concurrency 1 --min-instances 0 --max-instances 1 --quiet
+```
 
 ## איך זה הועלה בפועל, 4 בדצמבר 2026
 
 השירות הועלה מ־Cloud Shell בפרויקט My First Project, אותו פרויקט של pdf2xml, בלי חיבור GitHub.
-לכן שינוי בקוד לא עולה לבד. כדי לעדכן, פותחים Cloud Shell ומריצים:
-
-```
-cd rhythm-capture-omr && git pull && gcloud run deploy rhythm-capture-omr --source . --region europe-west1 --allow-unauthenticated --memory 2Gi --cpu 2 --timeout 180 --concurrency 1 --min-instances 0 --max-instances 1 --quiet
-```
+השלבים 3 ו־4 למעלה מתארים הקמה מאפס, ואין צורך לחזור עליהם.
 
 ## עלות
 
